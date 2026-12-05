@@ -15,6 +15,7 @@ class ContentEditor extends HTMLElement {
 
   connectedCallback() {
     this.contentNavigator = document.querySelector('body > content-navigator')
+    this.settingsPanel = document.querySelector('body > app-settings')
     this.onEditorChange = debounce(this.saveContent.bind(this), WAIT_TO_SAVE)
     this.defaultTabTitle = document.title
 
@@ -41,15 +42,24 @@ class ContentEditor extends HTMLElement {
 
   onEditorKeyDown(event) {
     if (event.metaKey === true || event.ctrlKey === true) {
-      if (event.key === 'p') {
-        event.preventDefault()
-        this.contentNavigator.show()
-        setTimeout(() => this.onEditorChange.flush(), 0)
-      } else if (event.key === 'n') {
-        event.preventDefault()
-        this.onEditorChange.flush()
-        this.setContent('')
-        this.generatePageContentId()
+      if (event.shiftKey === false) {
+        if (event.key === 'p') {
+          event.preventDefault()
+          this.settingsPanel.toggle(false)
+          this.contentNavigator.show()
+          setTimeout(() => this.onEditorChange.flush(), 0)
+        } else if (event.key === 'n') {
+          event.preventDefault()
+          this.settingsPanel.toggle(false)
+          this.onEditorChange.flush()
+          this.setContent('')
+          this.generatePageContentId()
+        }
+      } else {
+        if (event.key === 'p') {
+          event.preventDefault()
+          this.settingsPanel.toggle()
+        }
       }
     }
   }

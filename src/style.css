@@ -14,7 +14,11 @@
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  --mono: ui-monospace, monospace;
+  --couriernew: 'Courier New', monospace;
+  --consolas: Consolas, monospace;;
+  --roboto: Roboto, sans-serif;
+  --segoe: 'Segoe UI', sans-serif;;
 
   --navigator-bg: #efefef;
   --danger-color: #ab1212;
@@ -131,6 +135,10 @@ code {
   }
 }
 
+.hidden {
+  display: none;
+}
+
 content-editor {
   display: block;
   padding: var(--main-padding);
@@ -141,11 +149,39 @@ content-editor {
   &:focus-visible {
     outline: none;
   }
+
+  &.font-sans {
+    font-family: var(--sans);
+  }
+
+  &.font-heading {
+    font-family: var(--heading);
+  }
+
+  &.font-mono {
+    font-family: var(--mono);
+  }
+
+  &.font-couriernew {
+    font-family: var(--couriernew);
+  }
+
+  &.font-consolas {
+    font-family: var(--consolas);
+  }
+
+  &.font-roboto {
+    font-family: var(--roboto);
+  }
+
+  &.font-segoe {
+    font-family: var(--segoe);
+  }
 }
 
 #theme-toggle {
   position: fixed;
-  top: 10px;
+  bottom: 10px;
   right: 10px;
   border: none;
   padding: 4px;
@@ -242,6 +278,70 @@ content-navigator {
         > .lucide {
           color: var(--danger-color);
         }
+      }
+    }
+  }
+}
+
+app-settings {
+  --toggle-time: 0.2s;
+  background-color: transparent;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  transition:
+    width 0s ease var(--toggle-time),
+    height var(--toggle-time) ease,
+    background-color var(--toggle-time) ease;
+
+  &.open {
+    width: 300px;
+    height: 180px;
+    background-color: var(--navigator-bg);
+    transition:
+      height var(--toggle-time) ease,
+      background-color var(--toggle-time) ease;
+
+    .setting-contents {
+      display: block;
+    }
+  }
+
+  .setting-contents {
+    display: none;
+    padding: 16px;
+    font-family: var(--mono);
+
+    h3 {
+      margin: 0;
+    }
+
+    hr {
+      border-color: var(--border);
+      margin-bottom: 40px;
+    }
+
+    .field {
+      margin: 12px 0;
+      font-size: 14px;
+    }
+  }
+
+  #settings-toggle {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    cursor: pointer;
+
+    svg.lucide {
+      color: var(--text);
+      transition: rotate 0.4s ease;
+
+      &:hover {
+        rotate: 60deg;
       }
     }
   }

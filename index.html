@@ -9,7 +9,6 @@
   </head>
   <body>
     <content-editor autofocus contenteditable></content-editor>
-    <button id="theme-toggle">Toggle Theme</button>
     <content-navigator style="display: none;">
       <div class="search-container">
         <input
@@ -25,5 +24,33 @@
       </div>
       <div class="content-list" id="note-results" role="listbox" aria-label="Search Results"></div>
     </content-navigator>
+    <app-settings>
+      <div id="settings-toggle">
+        <i data-lucide="settings"></i>
+      </div>
+      <div class="setting-contents">
+        <h3>settings</h3>
+        <hr />
+        <div class="field">
+          <select name="theme-select" id="theme-select">
+            <option value="">system</option>
+            <option value="light">light</option>
+            <option value="dark">dark</option>
+          </select>
+          <label for="theme-select">theme</label>
+        </div>
+        <div class="field">
+          <select name="font-family" id="font-family">
+            <option value="sans">sans</option>
+            <option value="mono">monospace</option>
+            <option value="couriernew">courier new</option>
+            <option value="consolas">consolas</option>
+            <option value="roboto">roboto</option>
+            <option value="segoe">segoe</option>
+          </select>
+          <label for="font-family">font family</label>
+        </div>
+      </div>
+    </app-settings>
   </body>
 </html>

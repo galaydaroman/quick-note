@@ -2,8 +2,14 @@ import { customAlphabet } from 'nanoid'
 import { alphanumeric } from 'nanoid-dictionary'
 
 const STORAGE_REGISTRY_KEY = 'quick-note-registry'
+const STORAGE_SETTINGS_KEY = 'quick-note-settings'
 const STORAGE_KEY_PREFIX = 'content-'
 const MAX_ITEMS = 100
+
+const DEFAULT_SETTINGS = {
+  theme: '',
+  fontFamily: 'sans'
+}
 
 class ContentManager {
   constructor() {
@@ -68,6 +74,29 @@ class ContentManager {
     const newRegistry = registry.filter(item => item !== id)
     this.storage.setItem(STORAGE_REGISTRY_KEY, JSON.stringify(newRegistry))
   }
+
+  readSettings() {
+    let settings;
+
+    try {
+      settings = JSON.parse(this.storage.getItem(STORAGE_SETTINGS_KEY))
+    } catch { }
+
+    return settings || DEFAULT_SETTINGS
+  }
+
+  saveSettings(newSettings) {
+    const settings = this.readSettings()
+
+    Object.keys(DEFAULT_SETTINGS).forEach(key => {
+      if (newSettings[key] !== null && newSettings[key] !== undefined) {
+        settings[key] = newSettings[key]
+      }
+    })
+
+    this.storage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings))
+  }
 }
 
 export default new ContentManager()
+export { STORAGE_SETTINGS_KEY }
